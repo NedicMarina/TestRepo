@@ -1,0 +1,100 @@
+//24.1.2024
+
+
+
+//24.1.2024.
+public class Company
+{
+	string name;
+	decimal yearlyEarnings;
+	decimal stockValue;
+	
+	string Name {get; private set;}
+	decimal YearlyEarnings {get; private set;}
+	decimal StockValue {get; private set;}
+	
+	public Company(sting name, decimal yearlyEarnings, decimal stockValue)
+	{
+		Name = name;
+		YearlyEarnings = yearlyEarnings;
+		StockValue = stockValue;
+	}
+	
+	public static bool operator>(Company lhs, Company rhs)
+	{
+		if(lhs.YearlyEarnings != rhs.YearlyEarnings)
+			return lhs.YearlyEarnings > rhs.YearlyEarnings;
+		else
+			return lhs.StockValue > rhs.StockValue;
+	}
+	
+}
+
+//2. zad
+public string CreateAkronim()
+{
+	string akronim = "";
+	List<string> wordsOfName = Name.Split(' ');
+	int numberOfWords = wordsOfName.Count;
+	
+	if(numberOfWords > 2)
+		for(i=0, i<3; i++)
+			akronim += wordsOfName[i][0];
+	else
+	{
+		string currentName = Name.Replace(" ","");
+		akronim = currentName.SubString(0,3);
+	}
+	
+	return akronim.ToUpper();
+}
+
+public static void RunDemo()
+{
+	string spanAcronym = span.CreateAkronim();
+	string ericssonAcronym = ericsson.CreateAkronim();
+}
+
+
+//6zad
+abstract class IotSensor
+{
+	public abstract List<IMeasuringResult> Calculate(TimeSpan period);
+	
+}
+
+interface IMeasuringResult
+{
+	public DateTime GetTimeOfSampling();
+	public string ToString();
+}
+
+//8.zad
+public class AreaPicker : ICirclePicker
+{
+	Circle PickMostSimlilar(Circle circle, List<Circle> circles)
+	{
+		Circle mostSimilar = circles[0];
+		foreach(var c in circles)
+		{
+			if(Math.Abs(c.Radius-circle.Radius)) < Math.Abs(mostSimilar.Radius-circle.Radius
+			mostSimilar = c;
+		}
+		return mostSimilar;
+	}
+	
+	List<Circle> PickSimlilar (Circle circle, List<Circle> circles, double differencePercent)
+	{
+		List<Circle> similarCircles = new List<Circle>();
+		foreach(var c in circle)
+		{
+			if(c.Radius > circle.Radius)
+				if(1 - c.Radius/circle.Radius <= differencePercent)
+					similarCircles.Add(c);
+				
+			else
+				if(1-circle.Radius/c.Radius <= differencePercent)
+					similarCircles.Add(c);
+		}
+	}
+}
